@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Gallery — Kimberly & Daniel</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+--rose: #e8929f;
+--pink-dk: #c96b7a;
+--text: #1a1a1a;
+--body: #444444;
+--subtle: #888888;
+--border: #f0d0d5;
+--card-bg: #fff0f2;
+--bg: #fffaf9;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+background: var(--bg);
+color: var(--text);
+font-family: 'Jost', sans-serif;
+font-weight: 300;
+overflow-x: hidden;
+}
+
+nav {
+position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+display: flex; justify-content: center; gap: 2.5rem;
+padding: 1.2rem 2rem;
+background: rgba(255,250,249,0.95);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid var(--border);
+letter-spacing: 0.18em; font-size: 0.7rem; text-transform: uppercase;
+}
+nav a { color: var(--subtle); text-decoration: none; transition: color 0.3s; }
+nav a:hover, nav a.active { color: var(--rose); }
+
+.page-header {
+padding: 9rem 2rem 4rem;
+text-align: center;
+border-bottom: 1px solid var(--border);
+}
+.section-label {
+font-size: 0.65rem; letter-spacing: 0.35em; text-transform: uppercase;
+color: var(--rose); margin-bottom: 1rem;
+}
+.page-header h1 {
+font-family: 'Cormorant Garamond', serif; font-weight: 300;
+font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.2;
+color: var(--text);
+}
+.page-header h1 em { font-style: italic; color: var(--pink-dk); }
+.hero-divider {
+width: 60px; height: 1px; background: var(--rose); margin: 1.8rem auto 0;
+}
+
+.gallery-wrapper {
+max-width: 1100px;
+margin: 0 auto;
+padding: 4rem 2rem 6rem;
+}
+
+.masonry-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+grid-auto-rows: 220px;
+gap: 14px;
+}
+.masonry-item { overflow: hidden; }
+.masonry-item.tall { grid-row: span 2; }
+.masonry-item.wide { grid-column: span 2; }
+
+.photo-placeholder {
+width: 100%; height: 100%;
+background: linear-gradient(135deg, #fde8ec, #fff0f2);
+border: 1px solid var(--border);
+display: flex; flex-direction: column; align-items: center; justify-content: center;
+gap: 0.5rem;
+transition: transform 0.4s ease, box-shadow 0.4s ease;
+cursor: pointer;
+position: relative;
+overflow: hidden;
+}
+.photo-placeholder .icon {
+font-size: 1.6rem;
+opacity: 0.4;
+}
+.photo-placeholder .label {
+font-size: 0.6rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(--rose);
+opacity: 0;
+transform: translateY(6px);
+transition: opacity 0.3s, transform 0.3s;
+}
+.photo-placeholder:hover {
+transform: scale(1.02);
+box-shadow: 0 8px 30px rgba(232,146,159,0.2);
+}
+.photo-placeholder:hover .label {
+opacity: 1;
+transform: translateY(0);
+}
+
+.masonry-item img {
+width: 100%; height: 100%;
+object-fit: cover;
+display: block;
+transition: transform 0.5s ease;
+}
+.masonry-item:hover img { transform: scale(1.04); }
+
+/* Lightbox */
+.lightbox {
+display: none;
+position: fixed; inset: 0; z-index: 200;
+background: rgba(26,26,26,0.92);
+align-items: center; justify-content: center;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+max-width: 90vw; max-height: 85vh;
+object-fit: contain;
+border: 1px solid var(--border);
+}
+.lightbox-close {
+position: absolute; top: 1.5rem; right: 2rem;
+font-size: 1.5rem; color: white; cursor: pointer;
+font-family: 'Jost', sans-serif; font-weight: 200;
+letter-spacing: 0.1em; opacity: 0.7; transition: opacity 0.2s;
+}
+.lightbox-close:hover { opacity: 1; }
+
+footer {
+text-align: center; padding: 3rem 2rem;
+background: var(--card-bg); border-top: 1px solid var(--border);
+font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--subtle);
+}
+footer span {
+font-family: 'Cormorant Garamond', serif; font-style: italic;
+font-size: 1.2rem; color: var(--rose); display: block;
+margin-bottom: 0.6rem; letter-spacing: 0.05em; text-transform: none;
+}
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 700px) {
+.masonry-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
+.masonry-item.wide { grid-column: span 1; }
+}
+@media (max-width: 600px) {
+nav { gap: 1.2rem; font-size: 0.62rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+<a href="wedding-site.html">Our Story</a>
+<a href="gallery.html" class="active">Gallery</a>
+<a href="wedding-site.html#details">Details</a>
+<a href="wedding-site.html#schedule">Schedule</a>
+<a href="wedding-site.html#rsvp">RSVP</a>
+</nav>
+
+<div class="page-header">
+<p class="section-label">Kimberly &amp; Daniel</p>
+<h1>Our <em>Gallery</em></h1>
+<div class="hero-divider"></div>
+</div>
+
+<div class="gallery-wrapper">
+<div class="masonry-grid reveal">
+
+  <div class="masonry-item tall">
+    <div class="photo-placeholder">
+      <span class="icon">📷</span>
+      <span class="label">Add Photo</span>
+    </div>
+  </div>
+
+  <div class="masonry-item">
+    <div class="photo-placeholder">
+      <span class="icon">📷</span>
+      <span class="label">Add Photo</span>
+    </div>
+  </div>
+
+  <div class="masonry-item">
+    <div class="photo-placeholder">
+      <span class="icon">📷</span>
+      <span class="label">Add Photo</span>
+    </div>
+  </div>
+
+  <div class="masonry-item wide">
+    <div class="photo-placeholder">
+      <span class="icon">📷</span>
+      <span class="label">Add Photo</span>
+    </div>
+  </div>
+
+  <div class="masonry-item">
+    <div class="photo-placeholder">
+      <span class="icon">📷</span>
+      <span class="label">Add Photo</span>
+    </div>
+  </div>
+
+  <div class="masonry-item tall">
+    <div class="photo-placeholder">
+      <span class="icon">📷</span>
+      <span class="label">Add Photo</span>
+    </div>
+  </div>
+
+  <div class="masonry-item">
+    <div class="photo-placeholder">
+      <span class="icon">📷</span>
+      <span class="label">Add Photo</span>
+    </div>
+  </div>
+
+  <div class="masonry-item wide">
+    <div class="photo-placeholder">
+      <span class="icon">📷</span>
+      <span class="label">Add Photo</span>
+    </div>
+  </div>
+
+  <div class="masonry-item">
+    <div class="photo-placeholder">
+      <span class="icon">📷</span>
+      <span class="label">Add Photo</span>
+    </div>
+  </div>
+
+  <div class="masonry-item">
+    <div class="photo-placeholder">
+      <span class="icon">📷</span>
+      <span class="label">Add Photo</span>
+    </div>
+  </div>
+
+  <div class="masonry-item tall">
+    <div class="photo-placeholder">
+      <span class="icon">📷</span>
+      <span class="label">Add Photo</span>
+    </div>
+  </div>
+
+  <div class="masonry-item">
+    <div class="photo-placeholder">
+      <span class="icon">📷</span>
+      <span class="label">Add Photo</span>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close" onclick="closeLightbox()">✕ Close</span>
+  <img id="lightbox-img" src="" alt=""/>
+</div>
+
+<footer>
+<span>Kimberly &amp; Daniel</span>
+May 23, 2027 &nbsp;·&nbsp; Liriodendron Mansion, Bel Air, Maryland
+</footer>
+
+<script>
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+reveals.forEach(r => observer.observe(r));
+
+// Lightbox for real images (placeholders won't trigger it)
+document.querySelectorAll('.masonry-item img').forEach(img => {
+  img.addEventListener('click', () => {
+    document.getElementById('lightbox-img').src = img.src;
+    document.getElementById('lightbox').classList.add('open');
+  });
+});
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+document.getElementById('lightbox').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) closeLightbox();
+});
+</script>
+
+</body>
+</html>

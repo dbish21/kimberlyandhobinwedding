@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kimberly & Daniel — Together Forever</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+--rose: #e8929f;
+--pink-dk: #c96b7a;
+--text: #1a1a1a;
+--body: #444444;
+--subtle: #888888;
+--border: #e8e0d8;
+--card-bg: #f5f0ea;
+--bg: #f5f0ea;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+background: #f5f0ea;
+color: var(--text);
+font-family: 'Jost', sans-serif;
+font-weight: 300;
+overflow-x: hidden;
+}
+
+nav {
+position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+display: flex; justify-content: center; gap: 2.5rem;
+padding: 1.2rem 2rem;
+background: rgba(245,240,234,0.95);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid var(--border);
+letter-spacing: 0.18em; font-size: 0.7rem; text-transform: uppercase;
+}
+nav a { color: var(--subtle); text-decoration: none; transition: color 0.3s; }
+nav a:hover { color: var(--rose); }
+
+.hero {
+min-height: 100vh;
+position: relative;
+overflow: hidden;
+display: flex; align-items: center; justify-content: center;
+}
+
+/* Slideshow */
+.slideshow {
+position: absolute; inset: 0; z-index: 0;
+}
+.slide {
+position: absolute; inset: 0;
+background-size: cover; background-position: center;
+opacity: 0;
+transition: opacity 1.8s ease-in-out;
+transform: scale(1.04);
+animation: none;
+}
+.slide.active {
+opacity: 1;
+animation: kenburns 8s ease-in-out forwards;
+}
+@keyframes kenburns {
+from { transform: scale(1.04); }
+to   { transform: scale(1.0); }
+}
+
+/* Overlay */
+.hero-overlay {
+position: absolute; inset: 0; z-index: 1;
+background: linear-gradient(
+  to bottom,
+  rgba(0,0,0,0.35) 0%,
+  rgba(0,0,0,0.2) 50%,
+  rgba(0,0,0,0.45) 100%
+);
+}
+
+/* Content */
+.hero-content {
+position: relative; z-index: 2;
+text-align: center; padding: 6rem 2rem 4rem;
+opacity: 0; animation: fadeUp 1s 0.6s forwards;
+}
+
+.hero-date {
+font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+color: rgba(255,255,255,0.85); margin-bottom: 1.2rem;
+}
+.hero h1 {
+font-family: 'Cormorant Garamond', serif; font-weight: 300;
+font-size: clamp(3.2rem, 10vw, 7rem); line-height: 1.05;
+letter-spacing: 0.02em; color: white;
+text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+.hero h1 em { font-style: italic; }
+.ampersand {
+display: block; font-family: 'Cormorant Garamond', serif;
+font-style: italic; font-size: clamp(2rem, 6vw, 4rem);
+color: rgba(255,255,255,0.9); line-height: 1; margin: 0.1em 0;
+}
+.hero-sub {
+margin-top: 1.8rem; font-size: 0.78rem; letter-spacing: 0.25em;
+text-transform: uppercase; color: rgba(255,255,255,0.75);
+}
+.hero-divider {
+width: 60px; height: 1px; background: rgba(255,255,255,0.6); margin: 2rem auto 0;
+}
+
+/* Dot indicators */
+.slide-dots {
+position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+z-index: 3; display: flex; gap: 0.6rem;
+}
+.slide-dot {
+width: 7px; height: 7px; border-radius: 50%;
+background: rgba(255,255,255,0.4); cursor: pointer;
+transition: background 0.3s, transform 0.3s;
+border: 1px solid rgba(255,255,255,0.6);
+}
+.slide-dot.active {
+background: white; transform: scale(1.2);
+}
+
+.countdown-section {
+background: linear-gradient(135deg, #ede8e0 0%, #f5f0ea 100%);
+padding: 4rem 2rem; text-align: center;
+border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.countdown-label {
+font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+color: var(--rose); margin-bottom: 2rem;
+}
+.countdown { display: flex; justify-content: center; gap: clamp(1.5rem, 5vw, 4rem); }
+.count-unit { text-align: center; }
+.count-num {
+font-family: 'Cormorant Garamond', serif;
+font-size: clamp(2.8rem, 8vw, 5rem); font-weight: 300; line-height: 1;
+color: var(--text);
+}
+.count-word {
+font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase;
+color: var(--rose); margin-top: 0.4rem;
+}
+
+section { padding: 6rem 2rem; max-width: 820px; margin: 0 auto; }
+
+.section-label {
+font-size: 0.65rem; letter-spacing: 0.35em; text-transform: uppercase;
+color: var(--rose); margin-bottom: 1rem;
+}
+.section-title {
+font-family: 'Cormorant Garamond', serif; font-weight: 300;
+font-size: clamp(2rem, 5vw, 3rem); line-height: 1.2;
+margin-bottom: 1.5rem; color: var(--rose);
+}
+.section-title em { font-style: italic; color: var(--rose); }
+
+.prose { font-size: 1rem; line-height: 1.85; color: var(--body); max-width: 560px; }
+.divider-line { width: 50px; height: 1px; background: var(--border); margin: 2.5rem 0; }
+
+#story, #details, #schedule, #rsvp { border-top: 1px solid var(--border); }
+#story, #details, #schedule, #rsvp {
+background: #f5f0ea;
+max-width: 100%;
+padding: 6rem 2rem;
+}
+#story > *, #details > *, #schedule > *, #rsvp > * {
+max-width: 820px;
+margin-left: auto;
+margin-right: auto;
+}
+
+.details-grid {
+display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 1.5rem; margin-top: 2.5rem;
+}
+.detail-card {
+background: #f5f0ea; border: 1px solid var(--border);
+padding: 2rem; position: relative;
+}
+.detail-card::before {
+content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+background: linear-gradient(90deg, var(--pink-dk), var(--rose));
+}
+.detail-card h3 {
+font-family: 'Cormorant Garamond', serif; font-size: 1.4rem;
+font-weight: 400; margin-bottom: 0.8rem; color: var(--text);
+}
+.detail-card p { font-size: 0.88rem; line-height: 1.8; color: var(--body); }
+
+/* ── Venue Info ── */
+#venue-info, #faq, #explore, #registry {
+  border-top: 1px solid var(--border);
+  background: #f5f0ea;
+  max-width: 100%;
+  padding: 6rem 2rem;
+}
+#venue-info > *, #faq > *, #explore > *, #registry > * {
+  max-width: 820px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+.info-card {
+  background: #f5f0ea;
+  border: 1px solid var(--border);
+  padding: 2rem;
+  position: relative;
+}
+.info-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--pink-dk), var(--rose));
+}
+.info-icon { font-size: 1.6rem; margin-bottom: 0.8rem; }
+.info-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-weight: 400;
+  margin-bottom: 0.6rem; color: var(--rose);
+}
+.info-card p { font-size: 0.88rem; line-height: 1.8; color: var(--body); }
+
+/* ── FAQ ── */
+.faq-list {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.faq-item {
+  border-bottom: 1px solid var(--border);
+  padding: 1.6rem 0;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible .faq-item:nth-child(1) { transition-delay: 0.05s; opacity: 1; transform: translateY(0); }
+.reveal.visible .faq-item:nth-child(2) { transition-delay: 0.12s; opacity: 1; transform: translateY(0); }
+.reveal.visible .faq-item:nth-child(3) { transition-delay: 0.19s; opacity: 1; transform: translateY(0); }
+.reveal.visible .faq-item:nth-child(4) { transition-delay: 0.26s; opacity: 1; transform: translateY(0); }
+.reveal.visible .faq-item:nth-child(5) { transition-delay: 0.33s; opacity: 1; transform: translateY(0); }
+.reveal.visible .faq-item:nth-child(6) { transition-delay: 0.40s; opacity: 1; transform: translateY(0); }
+.reveal.visible .faq-item:nth-child(7) { transition-delay: 0.47s; opacity: 1; transform: translateY(0); }
+.faq-q {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem; font-weight: 400;
+  color: var(--text); margin-bottom: 0.6rem;
+}
+.faq-a {
+  font-size: 0.88rem; line-height: 1.85;
+  color: var(--body);
+}
+.faq-a a { color: var(--rose); text-decoration: none; border-bottom: 1px solid var(--border); }
+.faq-a a:hover { color: var(--pink-dk); }
+.hashtag { color: var(--rose); font-style: italic; }
+
+/* ── Explore ── */
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+.explore-card {
+  background: #f5f0ea;
+  border: 1px solid var(--border);
+  padding: 1.8rem;
+  position: relative;
+}
+.explore-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--pink-dk), var(--rose));
+}
+.explore-emoji { font-size: 1.4rem; margin-bottom: 0.7rem; }
+.explore-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; font-weight: 400;
+  margin-bottom: 0.5rem; color: var(--rose);
+}
+.explore-card p { font-size: 0.85rem; line-height: 1.8; color: var(--body); }
+
+/* ── Registry ── */
+.registry-placeholder {
+  margin-top: 2rem;
+  padding: 2.5rem;
+  border: 1px dashed var(--border);
+  text-align: center;
+}
+.registry-coming {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 300;
+  color: var(--rose); margin-bottom: 0.4rem;
+}
+.registry-sub {
+  font-size: 0.75rem; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--subtle);
+}
+
+/* ── Dress Code ── */
+#dresscode, #transport, #accommodations {
+  border-top: 1px solid var(--border);
+  background: #f5f0ea;
+  max-width: 100%;
+  padding: 6rem 2rem;
+}
+#dresscode > *, #transport > *, #accommodations > * {
+  max-width: 820px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.palette-grid {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+}
+.palette-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+.palette-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.palette-circle:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+}
+.palette-name {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--body);
+}
+.palette-hex {
+  font-size: 0.68rem;
+  color: var(--subtle);
+  letter-spacing: 0.08em;
+}
+.palette-note {
+  margin-top: 2rem;
+  font-size: 0.85rem;
+  color: var(--subtle);
+  font-style: italic;
+}
+
+/* ── Transportation ── */
+.transport-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+.transport-card {
+  background: #f5f0ea;
+  border: 1px solid var(--border);
+  padding: 2rem;
+  position: relative;
+}
+.transport-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--pink-dk), var(--rose));
+}
+.transport-icon {
+  font-size: 1.6rem;
+  margin-bottom: 0.8rem;
+}
+.transport-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  margin-bottom: 0.6rem;
+  color: var(--text);
+}
+.transport-card p {
+  font-size: 0.88rem;
+  line-height: 1.8;
+  color: var(--body);
+}
+
+/* ── Accommodations ── */
+.accom-email {
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  color: var(--rose);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.2rem;
+  transition: color 0.3s, border-color 0.3s;
+}
+.accom-email:hover {
+  color: var(--pink-dk);
+  border-color: var(--pink-dk);
+}
+
+/* ── Winding Timeline (SVG-based) ── */
+.winding-timeline {
+  width: 100%;
+  max-width: 600px;
+  margin: 2.5rem auto 0;
+}
+#timeline-svg text {
+  font-weight: 300;
+}
+
+@media (max-width: 650px) {
+  .winding-timeline { max-width: 100%; }
+}
+
+#rsvp { text-align: center; }
+#rsvp .prose { margin: 0 auto; text-align: center; }
+
+.rsvp-form {
+margin: 2.5rem auto 0; display: flex; flex-direction: column;
+gap: 1rem; max-width: 420px;
+}
+.rsvp-form input, .rsvp-form select {
+width: 100%; background: #f5f0ea; border: 1px solid var(--border);
+padding: 0.85rem 1rem; font-family: 'Jost', sans-serif;
+font-size: 0.9rem; font-weight: 300; color: var(--text);
+outline: none; transition: border-color 0.3s; appearance: none;
+}
+.rsvp-form input:focus, .rsvp-form select:focus { border-color: var(--rose); }
+.rsvp-form input::placeholder { color: #aaa; }
+
+.rsvp-btn {
+margin-top: 0.5rem; padding: 1rem 3rem;
+background: var(--rose); color: white; border: none;
+font-family: 'Jost', sans-serif; font-size: 0.72rem; font-weight: 400;
+letter-spacing: 0.2em; text-transform: uppercase;
+cursor: pointer; transition: background 0.3s; align-self: center;
+}
+.rsvp-btn:hover { background: #d47888; }
+.rsvp-msg { margin-top: 1rem; font-size: 0.9rem; color: var(--rose); display: none; }
+
+footer {
+text-align: center; padding: 3rem 2rem;
+background: #f5f0ea; border-top: 1px solid var(--border);
+font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--subtle);
+}
+footer span {
+font-family: 'Cormorant Garamond', serif; font-style: italic;
+font-size: 1.2rem; color: var(--rose); display: block;
+margin-bottom: 0.6rem; letter-spacing: 0.05em; text-transform: none;
+}
+
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(22px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Section entrance transitions ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal.hidden {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Stagger children inside revealed sections */
+.reveal.visible .detail-card:nth-child(1) { transition-delay: 0s; }
+.reveal.visible .detail-card:nth-child(2) { transition-delay: 0.1s; }
+.reveal.visible .detail-card:nth-child(3) { transition-delay: 0.2s; }
+.reveal.visible .detail-card:nth-child(4) { transition-delay: 0.3s; }
+.detail-card {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible .detail-card { opacity: 1; transform: translateY(0); }
+
+/* Timeline items handled by winding-item styles below */
+
+/* Section divider fade lines */
+#story, #details, #schedule, #rsvp {
+  position: relative;
+}
+#story::before, #details::before, #schedule::before, #rsvp::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+#story.section-visible::before,
+#details.section-visible::before,
+#schedule.section-visible::before,
+#rsvp.section-visible::before {
+  opacity: 1;
+}
+
+/* Countdown numbers pop in */
+.count-num {
+  transition: transform 0.15s ease;
+}
+
+@media (max-width: 600px) { nav { gap: 1.2rem; font-size: 0.62rem; } }
+</style>
+</head>
+<body>
+
+<nav>
+<a href="#story">Our Story</a>
+<a href="gallery.html">Gallery</a>
+<a href="#details">Details</a>
+<a href="#schedule">Timeline</a>
+<a href="#faq">FAQ</a>
+<a href="#explore">Explore</a>
+<a href="#registry">Registry</a>
+<a href="#rsvp">RSVP</a>
+</nav>
+
+<!-- HERO SLIDESHOW -->
+<div class="hero">
+  <!-- Slideshow backgrounds -->
+  <div class="slideshow">
+    <div class="slide active" style="background-image: url('DSC08402.jpg')"></div>
+    <div class="slide" style="background-image: url('DSC08436.jpg')"></div>
+    <div class="slide" style="background-image: url('DSC08517.jpg')"></div>
+    <div class="slide" style="background-image: url('DSC08525-2.jpg')"></div>
+    <div class="slide" style="background-image: url('DSC08917.jpg')"></div>
+  </div>
+  <!-- Dark overlay -->
+  <div class="hero-overlay"></div>
+  <!-- Content -->
+  <div class="hero-content">
+    <p class="hero-date">May 23, 2027</p>
+    <h1>
+      <span style="font-style:italic;">Kimberly</span>
+      <span class="ampersand">&amp;</span>
+      <span>Daniel</span>
+    </h1>
+    <p class="hero-sub">Liriodendron Mansion · Bel Air, Maryland</p>
+    <div class="hero-divider"></div>
+  </div>
+  <!-- Dot indicators -->
+  <div class="slide-dots">
+    <span class="slide-dot active" onclick="goToSlide(0)"></span>
+    <span class="slide-dot" onclick="goToSlide(1)"></span>
+    <span class="slide-dot" onclick="goToSlide(2)"></span>
+    <span class="slide-dot" onclick="goToSlide(3)"></span>
+    <span class="slide-dot" onclick="goToSlide(4)"></span>
+  </div>
+</div>
+
+<!-- COUNTDOWN -->
+<div class="countdown-section">
+<p class="countdown-label">Counting Down</p>
+<div class="countdown">
+<div class="count-unit"><div class="count-num" id="cd-days">—</div><div class="count-word">Days</div></div>
+<div class="count-unit"><div class="count-num" id="cd-hours">—</div><div class="count-word">Hours</div></div>
+<div class="count-unit"><div class="count-num" id="cd-mins">—</div><div class="count-word">Minutes</div></div>
+<div class="count-unit"><div class="count-num" id="cd-secs">—</div><div class="count-word">Seconds</div></div>
+</div>
+</div>
+
+<!-- STORY -->
+<section id="story">
+<div class="reveal">
+<p class="section-label">How It Began</p>
+<h2 class="section-title">Our <em>Story</em></h2>
+<div class="divider-line"></div>
+<p class="prose">In the middle of busy shifts and late nights, we found something extraordinary in the least extraordinary place: each other. We started as coworkers, then friends, then quickly best friends. At the time, we thought it was just another job, but God had a much bigger plan. We discovered shared values, similar dreams, and a connection that felt easy and natural from the very beginning. What surprised us most wasn't that we fell in love, it was how effortless it felt.</p>
+<br/>
+<p class="prose">What we didn't realize then was that God was using ordinary moments to write an extraordinary love story. Through every shared shift and late-night conversation, our connection grew stronger. Looking back, we see how God's timing was perfect, bringing us together exactly when we needed each other most. What started as coworkers became best friends, and now, by His grace, we get to become husband and wife.</p>
+</div>
+</section>
+
+<!-- DETAILS -->
+<section id="details">
+<div class="reveal">
+<p class="section-label">The Celebration</p>
+<h2 class="section-title">Day <em>Details</em></h2>
+<div class="divider-line"></div>
+<div class="details-grid">
+<div class="detail-card">
+<h3>Ceremony</h3>
+<p>Liriodendron Mansion<br/>502 W. Gordon Street<br/>Bel Air, MD 21014<br/><br/>Saturday, May 23, 2027<br/>4:00 PM</p>
+</div>
+<div class="detail-card">
+<h3>Reception</h3>
+<p>Liriodendron Mansion<br/>Bel Air, Maryland<br/><br/>Dinner &amp; dancing to follow immediately after the ceremony. Evening concludes at midnight.</p>
+</div>
+<div class="detail-card">
+<h3>Dress Code</h3>
+<p>Black Tie Optional<br/><br/>We invite you to dress to celebrate. Formal attire is welcome; cocktail dress or suit is equally wonderful.</p>
+</div>
+<div class="detail-card">
+<h3>Accommodations</h3>
+<p>A room block has been reserved at a nearby hotel in Bel Air. Use code <strong>KIM&amp;DAN27</strong> for a discounted rate. Please book by April 1.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule">
+<div class="reveal">
+<p class="section-label">Day Of</p>
+<h2 class="section-title">Our <em>Timeline</em></h2>
+<div class="divider-line"></div>
+
+<div class="winding-timeline">
+  <svg id="timeline-svg" viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+
+    <!-- The wavy path -->
+    <path id="wave" d="M200,15 C200,55 110,75 110,130 C110,185 290,205 290,260 C290,315 110,335 110,390 C110,445 200,465 200,510"
+      fill="none" stroke="#e8929f" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.7"/>
+
+    <!-- Stop 1: top center — text RIGHT, icon LEFT -->
+    <circle cx="200" cy="15" r="6" fill="#e8929f" stroke="white" stroke-width="2"/>
+    <g transform="translate(130, -2)">
+      <line x1="35" y1="8" x2="35" y2="38" stroke="#c96b7a" stroke-width="1.2"/>
+      <path d="M22 8 Q35 28 48 8 Z" fill="none" stroke="#c96b7a" stroke-width="1.2"/>
+      <line x1="26" y1="38" x2="44" y2="38" stroke="#c96b7a" stroke-width="1.2"/>
+      <path d="M25 18 Q35 22 45 18" fill="none" stroke="#c96b7a" stroke-width="0.9"/>
+    </g>
+    <text x="214" y="11" font-family="Jost, sans-serif" font-size="8" fill="#e8929f" letter-spacing="1.5">3:30 PM</text>
+    <text x="214" y="23" font-family="Cormorant Garamond, serif" font-size="14" fill="#1a1a1a">Guest Arrival</text>
+    <text x="214" y="35" font-family="Jost, sans-serif" font-size="8" fill="#888">Cocktails on the lawn</text>
+
+    <!-- Stop 2: dot at ~(110,130) -->
+    <circle cx="110" cy="130" r="6" fill="#e8929f" stroke="white" stroke-width="2"/>
+    <g transform="translate(122, 114)">
+      <circle cx="10" cy="12" r="10" fill="none" stroke="#c96b7a" stroke-width="1.2"/>
+      <circle cx="22" cy="12" r="10" fill="none" stroke="#c96b7a" stroke-width="1.2"/>
+    </g>
+    <text x="98" y="122" font-family="Jost, sans-serif" font-size="8" fill="#e8929f" letter-spacing="1.5" text-anchor="end">4:00 PM</text>
+    <text x="98" y="134" font-family="Cormorant Garamond, serif" font-size="14" fill="#1a1a1a" text-anchor="end">Ceremony</text>
+    <text x="98" y="146" font-family="Jost, sans-serif" font-size="8" fill="#888" text-anchor="end">Seated by 3:50 please</text>
+
+    <!-- Stop 3: dot at ~(290,260) -->
+    <circle cx="290" cy="260" r="6" fill="#e8929f" stroke="white" stroke-width="2"/>
+    <g transform="translate(240, 242)">
+      <path d="M10 8 L25 28 L40 8 Z" fill="none" stroke="#c96b7a" stroke-width="1.2"/>
+      <line x1="25" y1="28" x2="25" y2="42" stroke="#c96b7a" stroke-width="1.2"/>
+      <line x1="18" y1="42" x2="32" y2="42" stroke="#c96b7a" stroke-width="1.2"/>
+      <path d="M14 17 Q25 21 36 17" fill="none" stroke="#c96b7a" stroke-width="0.9"/>
+    </g>
+    <text x="304" y="252" font-family="Jost, sans-serif" font-size="8" fill="#e8929f" letter-spacing="1.5">5:00 PM</text>
+    <text x="304" y="264" font-family="Cormorant Garamond, serif" font-size="14" fill="#1a1a1a">Cocktail Hour</text>
+    <text x="304" y="276" font-family="Jost, sans-serif" font-size="8" fill="#888">Terrace · live music</text>
+
+    <!-- Stop 4: dot at ~(110,390) -->
+    <circle cx="110" cy="390" r="6" fill="#e8929f" stroke="white" stroke-width="2"/>
+    <g transform="translate(122, 374)">
+      <circle cx="16" cy="16" r="14" fill="none" stroke="#c96b7a" stroke-width="1.2"/>
+      <circle cx="16" cy="16" r="8" fill="none" stroke="#c96b7a" stroke-width="0.8"/>
+      <line x1="36" y1="6" x2="36" y2="26" stroke="#c96b7a" stroke-width="1.2"/>
+      <path d="M33 6 Q36 13 33 18" fill="none" stroke="#c96b7a" stroke-width="0.9"/>
+    </g>
+    <text x="98" y="382" font-family="Jost, sans-serif" font-size="8" fill="#e8929f" letter-spacing="1.5" text-anchor="end">6:30 PM</text>
+    <text x="98" y="394" font-family="Cormorant Garamond, serif" font-size="14" fill="#1a1a1a" text-anchor="end">Dinner &amp; Toasts</text>
+    <text x="98" y="406" font-family="Jost, sans-serif" font-size="8" fill="#888" text-anchor="end">Three-course dinner</text>
+
+    <!-- Stop 5: dot at ~(175,455) -->
+    <circle cx="175" cy="455" r="6" fill="#e8929f" stroke="white" stroke-width="2"/>
+    <g transform="translate(118, 438)">
+      <path d="M28 5 C18 12 14 24 18 34 C20 40 28 43 28 43 C28 43 36 40 38 34 C42 24 38 12 28 5Z" fill="none" stroke="#c96b7a" stroke-width="1.2"/>
+      <circle cx="28" cy="5" r="4" fill="none" stroke="#c96b7a" stroke-width="1"/>
+    </g>
+    <text x="189" y="447" font-family="Jost, sans-serif" font-size="8" fill="#e8929f" letter-spacing="1.5">8:30 PM</text>
+    <text x="189" y="459" font-family="Cormorant Garamond, serif" font-size="14" fill="#1a1a1a">Dancing &amp; Cake</text>
+    <text x="189" y="471" font-family="Jost, sans-serif" font-size="8" fill="#888">First dance · floor is yours</text>
+
+    <!-- Stop 6: dot at ~(200,510) -->
+    <circle cx="200" cy="510" r="6" fill="#e8929f" stroke="white" stroke-width="2"/>
+    <g transform="translate(148, 494)">
+      <line x1="16" y1="0" x2="16" y2="32" stroke="#c96b7a" stroke-width="1"/>
+      <line x1="0" y1="16" x2="32" y2="16" stroke="#c96b7a" stroke-width="1"/>
+      <line x1="4" y1="4" x2="28" y2="28" stroke="#c96b7a" stroke-width="0.7"/>
+      <line x1="28" y1="4" x2="4" y2="28" stroke="#c96b7a" stroke-width="0.7"/>
+      <circle cx="16" cy="16" r="3" fill="#e8929f"/>
+    </g>
+    <text x="214" y="502" font-family="Jost, sans-serif" font-size="8" fill="#e8929f" letter-spacing="1.5">12:00 AM</text>
+    <text x="214" y="514" font-family="Cormorant Garamond, serif" font-size="14" fill="#1a1a1a">Send-Off</text>
+    <text x="214" y="526" font-family="Jost, sans-serif" font-size="8" fill="#888">End of a perfect evening</text>
+
+  </svg>
+</div>
+</div>
+</section>
+
+<!-- DRESS CODE -->
+<section id="dresscode">
+<div class="reveal">
+<p class="section-label">What To Wear</p>
+<h2 class="section-title">Dress <em>Code</em></h2>
+<div class="divider-line"></div>
+<p class="prose">Black Tie Optional. We invite you to dress to celebrate — formal attire is warmly welcomed, as is cocktail dress or suit. We'd love for our guests to embrace the wedding color palette below.</p>
+<div class="palette-grid">
+  <div class="palette-item">
+    <div class="palette-circle" style="background:#893941;"></div>
+    <div class="palette-name">Deep Raspberry</div>
+    <div class="palette-hex">#893941</div>
+  </div>
+  <div class="palette-item">
+    <div class="palette-circle" style="background:#CB7885;"></div>
+    <div class="palette-name">Soft Pink</div>
+    <div class="palette-hex">#CB7885</div>
+  </div>
+  <div class="palette-item">
+    <div class="palette-circle" style="background:#D4D994;"></div>
+    <div class="palette-name">Sage Green</div>
+    <div class="palette-hex">#D4D994</div>
+  </div>
+  <div class="palette-item">
+    <div class="palette-circle" style="background:#5E6623;"></div>
+    <div class="palette-name">Olive Green</div>
+    <div class="palette-hex">#5E6623</div>
+  </div>
+</div>
+<p class="palette-note">Please avoid wearing white, ivory, or cream — those are reserved for the bride. 🤍</p>
+</div>
+</section>
+
+<!-- TRANSPORTATION -->
+<section id="transport">
+<div class="reveal">
+<p class="section-label">Getting Here</p>
+<h2 class="section-title"><em>Transportation</em></h2>
+<div class="divider-line"></div>
+<div class="transport-grid">
+  <div class="transport-card">
+    <div class="transport-icon">🅿️</div>
+    <h3>Parking</h3>
+    <p>Complimentary parking is provided by the venue. A designated parking lot is available for all guests upon arrival.</p>
+  </div>
+  <div class="transport-card">
+    <div class="transport-icon">🚌</div>
+    <h3>Shuttle Service</h3>
+    <p>A complimentary shuttle will run between the parking lot and the venue entrance. Simply wait at the lot and the shuttle will bring you right up.</p>
+  </div>
+  <div class="transport-card">
+    <div class="transport-icon">🚶</div>
+    <h3>On Foot</h3>
+    <p>Prefer to skip the wait? It's a short, scenic walk uphill from the parking lot to the venue — a lovely way to arrive on a beautiful May evening.</p>
+  </div>
+</div>
+</div>
+</section>
+
+<!-- ACCOMMODATIONS -->
+<section id="accommodations">
+<div class="reveal">
+<p class="section-label">Need Assistance</p>
+<h2 class="section-title"><em>Accommodations</em></h2>
+<div class="divider-line"></div>
+<p class="prose">If you require any special accommodations to fully enjoy our celebration, please don't hesitate to reach out. We want every guest to feel welcome and comfortable.</p>
+<a class="accom-email" href="mailto:kimberlyandhobin@gmail.com">kimberlyandhobin@gmail.com</a>
+<p class="prose" style="margin-top:1rem;">We will do our best to ensure your needs are met and that you can celebrate alongside us with ease.</p>
+</div>
+</section>
+
+<!-- VENUE & WEATHER -->
+<section id="venue-info">
+<div class="reveal">
+<p class="section-label">What To Expect</p>
+<h2 class="section-title">Venue <em>Info</em></h2>
+<div class="divider-line"></div>
+<div class="info-grid">
+  <div class="info-card">
+    <div class="info-icon">🌿</div>
+    <h3>Ceremony</h3>
+    <p>The ceremony will be held outdoors on the grounds of Liriodendron Mansion, weather permitting. In the event of inclement weather, we will move inside — you'll be notified in advance if plans change.</p>
+  </div>
+  <div class="info-card">
+    <div class="info-icon">🏛️</div>
+    <h3>Reception</h3>
+    <p>The reception flows between the beautiful indoor grand rooms and the outdoor terrace, so you'll have the best of both worlds. We recommend comfortable shoes for the lawn!</p>
+  </div>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+<div class="reveal">
+<p class="section-label">Good To Know</p>
+<h2 class="section-title">Frequently Asked <em>Questions</em></h2>
+<div class="divider-line"></div>
+<div class="faq-list">
+
+  <div class="faq-item">
+    <div class="faq-q">🍽️ &nbsp; I have a dietary restriction — what should I do?</div>
+    <div class="faq-a">Please note any dietary needs (allergies, vegetarian, gluten-free, etc.) in the dietary field when you RSVP. If you have serious allergies or forgot to mention it, email us at <a href="mailto:kimberlyandhobin@gmail.com">kimberlyandhobin@gmail.com</a> and we'll make sure you're taken care of.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">🥂 &nbsp; Will there be alcohol? Do I need to bring cash?</div>
+    <div class="faq-a">We will be serving champagne and wine throughout the evening. No cash is needed — drinks are included as part of the celebration. Cheers! 🥂</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">🏨 &nbsp; Are there hotel room blocks?</div>
+    <div class="faq-a">Yes! A room block has been reserved at a nearby hotel in Bel Air. Use code <strong>KIM&amp;DAN27</strong> when booking for a discounted rate. Please reserve your room by April 1, 2027 to guarantee availability.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">👶 &nbsp; Are children welcome?</div>
+    <div class="faq-a">Absolutely — little ones are welcome to celebrate with us! We just ask that if children become fussy during the ceremony, parents kindly step out so all guests can enjoy the moment.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">💌 &nbsp; Can I bring a plus one?</div>
+    <div class="faq-a">Due to venue capacity, we are only able to accommodate guests who are formally listed on their invitation. We appreciate your understanding and are so happy to celebrate with you!</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">📸 &nbsp; Can I take photos? Is there a wedding hashtag?</div>
+    <div class="faq-a">We'd love for you to capture memories! Feel free to take photos during the reception. During the ceremony, we kindly ask you to be present and put phones away so our photographer can work their magic. When posting, tag your photos with our hashtag: <strong class="hashtag">#BlancoBishop2027</strong> 💕</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">❓ &nbsp; I have a question not answered here — how do I reach you?</div>
+    <div class="faq-a">We're always happy to hear from you! The best way to reach us is by email at <a href="mailto:kimberlyandhobin@gmail.com">kimberlyandhobin@gmail.com</a> and we'll get back to you as soon as we can.</div>
+  </div>
+
+</div>
+</div>
+</section>
+
+<!-- THINGS TO DO -->
+<section id="explore">
+<div class="reveal">
+<p class="section-label">Visiting Bel Air</p>
+<h2 class="section-title">Explore <em>Maryland</em></h2>
+<div class="divider-line"></div>
+<p class="prose">If you're traveling in for the wedding, Bel Air and the surrounding area have plenty of wonderful things to see and do. Here are a few of our favorites to make your trip extra special.</p>
+<div class="explore-grid">
+  <div class="explore-card">
+    <div class="explore-emoji">🍽️</div>
+    <h3>Dining</h3>
+    <p>Bel Air has a charming downtown full of great restaurants. Try Laurrapin Grille for upscale local fare, or explore the Main Street dining scene for casual bites before the big day.</p>
+  </div>
+  <div class="explore-card">
+    <div class="explore-emoji">🌿</div>
+    <h3>Outdoors</h3>
+    <p>Ma & Pa Heritage Trail offers a beautiful paved path through town. Rockfield Park is perfect for a morning stroll, and nearby Prettyboy Reservoir is great for nature lovers.</p>
+  </div>
+  <div class="explore-card">
+    <div class="explore-emoji">🏛️</div>
+    <h3>Sights</h3>
+    <p>Visit the historic downtown Bel Air courthouse area, explore the Hays House Museum, or take a short drive to the charming waterfront towns of the Chesapeake Bay region.</p>
+  </div>
+  <div class="explore-card">
+    <div class="explore-emoji">🛍️</div>
+    <h3>Shopping</h3>
+    <p>Downtown Bel Air has lovely boutique shops and local markets. The Avenue in White Marsh is nearby for major retailers, just a short drive south.</p>
+  </div>
+</div>
+</div>
+</section>
+
+<!-- REGISTRY -->
+<section id="registry">
+<div class="reveal">
+<p class="section-label">Your Generosity Means Everything</p>
+<h2 class="section-title">Our <em>Registry</em></h2>
+<div class="divider-line"></div>
+<p class="prose">Your presence at our wedding is the greatest gift of all. For those who have asked, we are in the process of setting up our registry and will share the link here soon. Thank you so much for your love and generosity.</p>
+<div class="registry-placeholder">
+  <p class="registry-coming">Registry coming soon 🤍</p>
+  <p class="registry-sub">Check back closer to the wedding date</p>
+</div>
+</div>
+</section>
+
+<!-- RSVP -->
+<section id="rsvp">
+<div class="reveal">
+<p class="section-label">Kindly Reply By April 1</p>
+<h2 class="section-title"><em>RSVP</em></h2>
+<div class="divider-line" style="margin-left:auto;margin-right:auto;"></div>
+<p class="prose">We would be so honored to have you celebrate with us. Please let us know if you'll be joining by April 1st, 2027.</p>
+<div class="rsvp-form">
+<input type="text" placeholder="Full Name" id="rsvp-name"/>
+<input type="email" placeholder="Email Address" id="rsvp-email"/>
+<select id="rsvp-attending">
+<option value="" disabled selected>Will you attend?</option>
+<option value="yes">Joyfully accepts</option>
+<option value="no">Regretfully declines</option>
+</select>
+<select id="rsvp-guests">
+<option value="" disabled selected>Number of guests</option>
+<option value="1">1 guest</option>
+<option value="2">2 guests</option>
+<option value="3">3 guests</option>
+<option value="4">4 guests</option>
+</select>
+<input type="text" placeholder="Dietary requirements (optional)" id="rsvp-diet"/>
+<button class="rsvp-btn" onclick="submitRSVP()">Send RSVP</button>
+<p class="rsvp-msg" id="rsvp-msg">Thank you! We look forward to celebrating with you. 🤍</p>
+</div>
+</div>
+</section>
+
+<footer>
+<span>Kimberly &amp; Daniel</span>
+May 23, 2027 &nbsp;·&nbsp; Liriodendron Mansion, Bel Air, Maryland
+</footer>
+
+<script>
+// Hero Slideshow
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.slide-dot');
+const slideDuration = 5000;
+
+function goToSlide(n) {
+  slides[currentSlide].classList.remove('active');
+  dots[currentSlide].classList.remove('active');
+  currentSlide = n;
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide].classList.add('active');
+  // Restart ken burns
+  slides[currentSlide].style.animation = 'none';
+  slides[currentSlide].offsetHeight; // reflow
+  slides[currentSlide].style.animation = 'kenburns 8s ease-in-out forwards';
+}
+
+function nextSlide() {
+  goToSlide((currentSlide + 1) % slides.length);
+}
+
+let slideshowTimer = setInterval(nextSlide, slideDuration);
+
+// Pause on hover
+document.querySelector('.hero').addEventListener('mouseenter', () => clearInterval(slideshowTimer));
+document.querySelector('.hero').addEventListener('mouseleave', () => {
+  slideshowTimer = setInterval(nextSlide, slideDuration);
+});
+
+// Countdown
+const weddingDate = new Date('2027-05-23T16:00:00');
+function updateCountdown() {
+const now = new Date();
+const diff = weddingDate - now;
+if (diff <= 0) {
+document.getElementById('cd-days').textContent = '0';
+document.getElementById('cd-hours').textContent = '0';
+document.getElementById('cd-mins').textContent = '0';
+document.getElementById('cd-secs').textContent = '0';
+return;
+}
+const days = Math.floor(diff / 86400000);
+const hours = Math.floor((diff % 86400000) / 3600000);
+const mins = Math.floor((diff % 3600000) / 60000);
+const secs = Math.floor((diff % 60000) / 1000);
+document.getElementById('cd-days').textContent = String(days).padStart(2,'0');
+document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+document.getElementById('cd-mins').textContent = String(mins).padStart(2,'0');
+document.getElementById('cd-secs').textContent = String(secs).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// Scroll reveal — animates in AND out as you scroll up/down
+const reveals = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      e.target.classList.remove('hidden');
+    } else {
+      e.target.classList.remove('visible');
+      e.target.classList.add('hidden');
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(r => revealObserver.observe(r));
+
+// Section divider lines — also reverse
+const sections = document.querySelectorAll('#story, #details, #schedule, #dresscode, #transport, #accommodations, #venue-info, #faq, #explore, #registry, #rsvp');
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('section-visible');
+    else e.target.classList.remove('section-visible');
+  });
+}, { threshold: 0.05 });
+sections.forEach(s => sectionObserver.observe(s));
+
+// Prose — animate in and out
+const proseObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    } else {
+      e.target.style.opacity = '0';
+      e.target.style.transform = 'translateY(12px)';
+    }
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll('.prose').forEach(p => {
+  p.style.opacity = '0';
+  p.style.transform = 'translateY(12px)';
+  p.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+  proseObserver.observe(p);
+});
+
+// Detail cards — animate in and out
+const cardObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    } else {
+      e.target.style.opacity = '0';
+      e.target.style.transform = 'translateY(20px)';
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.detail-card, .transport-card, .info-card, .explore-card, .faq-item').forEach((el, i) => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = `opacity 0.6s ease ${(i % 4) * 0.1}s, transform 0.6s ease ${(i % 4) * 0.1}s`;
+  cardObserver.observe(el);
+});
+
+// Palette circles — animate in and out
+const paletteObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'scale(1) translateY(0)';
+    } else {
+      e.target.style.opacity = '0';
+      e.target.style.transform = 'scale(0.8) translateY(16px)';
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.palette-item').forEach((el, i) => {
+  el.style.opacity = '0';
+  el.style.transform = 'scale(0.8) translateY(16px)';
+  el.style.transition = `opacity 0.5s ease ${i * 0.1}s, transform 0.5s ease ${i * 0.1}s`;
+  paletteObserver.observe(el);
+});
+
+// RSVP form elements — animate in and out
+const rsvpObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    } else {
+      e.target.style.opacity = '0';
+      e.target.style.transform = 'translateY(20px)';
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.rsvp-form input, .rsvp-form select, .rsvp-btn').forEach((el, i) => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = `opacity 0.5s ease ${i * 0.08}s, transform 0.5s ease ${i * 0.08}s`;
+  rsvpObserver.observe(el);
+});
+
+// RSVP submit
+function submitRSVP() {
+const name = document.getElementById('rsvp-name').value.trim();
+const attending = document.getElementById('rsvp-attending').value;
+if (!name || !attending) {
+alert('Please fill in your name and attendance response.');
+return;
+}
+const msg = document.getElementById('rsvp-msg');
+msg.style.display = 'block';
+msg.textContent = attending === 'yes'
+? `Thank you, ${name}! We can't wait to celebrate with you. 🤍`
+: `We'll miss you, ${name}. Thank you for letting us know.`;
+}
+</script>
+
+</body>
+</html>
