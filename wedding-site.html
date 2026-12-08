@@ -60,7 +60,7 @@ background: var(--wine);
 .slideshow {
 position: relative; z-index: 0;
 width: 100%;
-height: 90vh;
+height: 72vh;
 border-bottom: 1px solid var(--border);
 box-shadow: 0 20px 60px rgba(0,0,0,0.35);
 overflow: hidden;
@@ -69,9 +69,18 @@ overflow: hidden;
 position: absolute; inset: 0;
 background-size: cover; background-position: center 35%; background-repeat: no-repeat;
 opacity: 0;
-transition: opacity 1.8s ease-in-out;
+transition: opacity 2s ease-in-out;
+transform: scale(1.0);
 }
-.slide.active { opacity: 1; }
+.slide.active {
+opacity: 1;
+animation: slowDrift 7s ease-out forwards;
+}
+/* gentle zoom + drift while a slide is showing */
+@keyframes slowDrift {
+from { transform: scale(1.0); }
+to   { transform: scale(1.07); }
+}
 
 /* Overlay removed — photo stands on its own frame */
 .hero-overlay { display: none; }
@@ -977,7 +986,7 @@ May 23, 2027 &nbsp;·&nbsp; Liriodendron Mansion, Bel Air, Maryland
 let currentSlide = 0;
 const slides = document.querySelectorAll('.slide');
 const dots = document.querySelectorAll('.slide-dot');
-const slideDuration = 5000;
+const slideDuration = 6000;
 
 function goToSlide(n) {
   slides[currentSlide].classList.remove('active');
@@ -985,10 +994,10 @@ function goToSlide(n) {
   currentSlide = n;
   slides[currentSlide].classList.add('active');
   dots[currentSlide].classList.add('active');
-  // Restart ken burns
+  // Restart the slow drift so it plays on every slide
   slides[currentSlide].style.animation = 'none';
   slides[currentSlide].offsetHeight; // reflow
-  slides[currentSlide].style.animation = 'kenburns 8s ease-in-out forwards';
+  slides[currentSlide].style.animation = 'slowDrift 7s ease-out forwards';
 }
 
 function nextSlide() {
