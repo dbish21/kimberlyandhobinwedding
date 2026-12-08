@@ -41,8 +41,9 @@ background: rgba(58,26,26,0.92);
 backdrop-filter: blur(10px);
 border-bottom: 1px solid var(--border);
 letter-spacing: 0.18em; font-size: 0.7rem; text-transform: uppercase;
+flex-wrap: nowrap;
 }
-nav a { color: var(--subtle); text-decoration: none; transition: color 0.3s; }
+nav a { color: var(--subtle); text-decoration: none; transition: color 0.3s; white-space: nowrap; }
 nav a:hover { color: var(--rose); }
 
 .hero {
@@ -533,7 +534,18 @@ to { opacity: 1; transform: translateY(0); }
   transition: transform 0.15s ease;
 }
 
-@media (max-width: 600px) { nav { gap: 1.2rem; font-size: 0.62rem; } }
+@media (max-width: 600px) {
+  nav {
+    justify-content: flex-start;
+    gap: 1.4rem;
+    font-size: 0.62rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 1rem 1.2rem;
+  }
+  nav::-webkit-scrollbar { display: none; }
+}
 </style>
 </head>
 <body>
@@ -638,7 +650,7 @@ to { opacity: 1; transform: translateY(0); }
 <div class="divider-line"></div>
 
 <div class="winding-timeline">
-  <svg id="timeline-svg" viewBox="0 0 400 760" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+  <svg id="timeline-svg" viewBox="-48 0 496 760" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;overflow:visible;">
 
     <!-- The wavy path: 8 stops alternating, evenly spaced ~95px apart -->
     <path id="wave" d="M200,20 C200,55 110,70 110,110 C110,150 290,165 290,205 C290,245 110,260 110,300 C110,340 290,355 290,395 C290,435 110,450 110,490 C110,530 290,545 290,585 C290,625 150,640 150,680 C150,710 200,725 200,745"
@@ -678,20 +690,18 @@ to { opacity: 1; transform: translateY(0); }
     <text x="304" y="209" font-family="Cormorant Garamond, serif" font-size="14" fill="#f5ecdd">Cocktail Hour</text>
     <text x="304" y="221" font-family="Jost, sans-serif" font-size="8" fill="#c9b299">Terrace · photos</text>
 
-    <!-- Stop 4: dot at (110,300) — icon RIGHT, text LEFT — clinking glasses -->
+    <!-- Stop 4: dot at (110,300) — icon RIGHT, text LEFT — open arched double doors -->
     <circle cx="110" cy="300" r="6" fill="#e8c9a0" stroke="#4a2222" stroke-width="2"/>
-    <g transform="translate(120, 282)">
-      <!-- left glass, tilted -->
-      <path d="M8 6 L16 24 L13 38" fill="none" stroke="#e8c9a0" stroke-width="1.2"/>
-      <path d="M4 6 Q12 15 20 6" fill="none" stroke="#e8c9a0" stroke-width="1.2"/>
-      <line x1="9" y1="40" x2="18" y2="37" stroke="#e8c9a0" stroke-width="1.1"/>
-      <!-- right glass, tilted opposite -->
-      <path d="M36 6 L28 24 L31 38" fill="none" stroke="#e8c9a0" stroke-width="1.2"/>
-      <path d="M24 6 Q32 15 40 6" fill="none" stroke="#e8c9a0" stroke-width="1.2"/>
-      <line x1="26" y1="37" x2="35" y2="40" stroke="#e8c9a0" stroke-width="1.1"/>
-      <!-- sparkle at clink point -->
-      <line x1="22" y1="18" x2="22" y2="13" stroke="#e8c9a0" stroke-width="0.7"/>
-      <line x1="19.5" y1="15.5" x2="24.5" y2="15.5" stroke="#e8c9a0" stroke-width="0.7"/>
+    <g transform="translate(122, 280)">
+      <!-- outer arched frame -->
+      <path d="M6 44 L6 16 Q6 4 22 4 Q38 4 38 16 L38 44" fill="none" stroke="#e8c9a0" stroke-width="1.2"/>
+      <line x1="4" y1="44" x2="40" y2="44" stroke="#e8c9a0" stroke-width="1.2"/>
+      <!-- center division -->
+      <line x1="22" y1="6" x2="22" y2="44" stroke="#e8c9a0" stroke-width="0.9"/>
+      <!-- left door, swung open (angled inward) -->
+      <path d="M22 10 L13 14 L13 42 L22 44" fill="none" stroke="#e8c9a0" stroke-width="0.9"/>
+      <!-- right door, swung open -->
+      <path d="M22 10 L31 14 L31 42 L22 44" fill="none" stroke="#e8c9a0" stroke-width="0.9"/>
     </g>
     <text x="98" y="292" font-family="Jost, sans-serif" font-size="8" fill="#e8c9a0" letter-spacing="1.5" text-anchor="end">6:15 PM</text>
     <text x="98" y="304" font-family="Cormorant Garamond, serif" font-size="14" fill="#f5ecdd" text-anchor="end">Grand Entrance</text>
