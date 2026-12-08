@@ -558,7 +558,6 @@ to { opacity: 1; transform: translateY(0); }
 <a href="#faq">FAQ</a>
 <a href="#explore">Explore</a>
 <a href="#registry">Registry</a>
-<a href="#rsvp">RSVP</a>
 </nav>
 
 <!-- HERO SLIDESHOW -->
@@ -874,7 +873,7 @@ to { opacity: 1; transform: translateY(0); }
 
   <div class="faq-item">
     <div class="faq-q">🍽️ &nbsp; I have a dietary restriction — what should I do?</div>
-    <div class="faq-a">Please note any dietary needs (allergies, vegetarian, gluten-free, etc.) in the dietary field when you RSVP. If you have serious allergies or forgot to mention it, email us at <a href="mailto:kimberlyandhobin@gmail.com">kimberlyandhobin@gmail.com</a> and we'll make sure you're taken care of.</div>
+    <div class="faq-a">Please let us know about any dietary needs (allergies, vegetarian, gluten-free, etc.) by emailing us at <a href="mailto:kimberlyandhobin@gmail.com">kimberlyandhobin@gmail.com</a> and we'll make sure you're taken care of.</div>
   </div>
 
   <div class="faq-item">
@@ -957,35 +956,6 @@ to { opacity: 1; transform: translateY(0); }
 </div>
 </section>
 
-<!-- RSVP -->
-<section id="rsvp">
-<div class="reveal">
-<p class="section-label">Kindly Reply By April 1</p>
-<h2 class="section-title"><em>RSVP</em></h2>
-<div class="divider-line" style="margin-left:auto;margin-right:auto;"></div>
-<p class="prose">We would be so honored to have you celebrate with us. Please let us know if you'll be joining by April 1st, 2027.</p>
-<div class="rsvp-form">
-<input type="text" placeholder="Full Name" id="rsvp-name"/>
-<input type="email" placeholder="Email Address" id="rsvp-email"/>
-<select id="rsvp-attending">
-<option value="" disabled selected>Will you attend?</option>
-<option value="yes">Joyfully accepts</option>
-<option value="no">Regretfully declines</option>
-</select>
-<select id="rsvp-guests">
-<option value="" disabled selected>Number of guests</option>
-<option value="1">1 guest</option>
-<option value="2">2 guests</option>
-<option value="3">3 guests</option>
-<option value="4">4 guests</option>
-</select>
-<input type="text" placeholder="Dietary requirements (optional)" id="rsvp-diet"/>
-<button class="rsvp-btn" onclick="submitRSVP()">Send RSVP</button>
-<p class="rsvp-msg" id="rsvp-msg">Thank you! We look forward to celebrating with you. 🤍</p>
-</div>
-</div>
-</section>
-
 <footer>
 <span>Kimberly &amp; Daniel</span>
 May 23, 2027 &nbsp;·&nbsp; Liriodendron Mansion, Bel Air, Maryland
@@ -1062,7 +1032,7 @@ const revealObserver = new IntersectionObserver((entries) => {
 reveals.forEach(r => revealObserver.observe(r));
 
 // Section divider lines — also reverse
-const sections = document.querySelectorAll('#story, #details, #schedule, #dresscode, #transport, #accommodations, #venue-info, #faq, #explore, #registry, #rsvp');
+const sections = document.querySelectorAll('#story, #details, #schedule, #dresscode, #transport, #accommodations, #venue-info, #faq, #explore, #registry');
 const sectionObserver = new IntersectionObserver((entries) => {
   entries.forEach(e => {
     if (e.isIntersecting) e.target.classList.add('section-visible');
@@ -1128,39 +1098,6 @@ document.querySelectorAll('.palette-item').forEach((el, i) => {
   paletteObserver.observe(el);
 });
 
-// RSVP form elements — animate in and out
-const rsvpObserver = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.style.opacity = '1';
-      e.target.style.transform = 'translateY(0)';
-    } else {
-      e.target.style.opacity = '0';
-      e.target.style.transform = 'translateY(20px)';
-    }
-  });
-}, { threshold: 0.15 });
-document.querySelectorAll('.rsvp-form input, .rsvp-form select, .rsvp-btn').forEach((el, i) => {
-  el.style.opacity = '0';
-  el.style.transform = 'translateY(20px)';
-  el.style.transition = `opacity 0.5s ease ${i * 0.08}s, transform 0.5s ease ${i * 0.08}s`;
-  rsvpObserver.observe(el);
-});
-
-// RSVP submit
-function submitRSVP() {
-const name = document.getElementById('rsvp-name').value.trim();
-const attending = document.getElementById('rsvp-attending').value;
-if (!name || !attending) {
-alert('Please fill in your name and attendance response.');
-return;
-}
-const msg = document.getElementById('rsvp-msg');
-msg.style.display = 'block';
-msg.textContent = attending === 'yes'
-? `Thank you, ${name}! We can't wait to celebrate with you. 🤍`
-: `We'll miss you, ${name}. Thank you for letting us know.`;
-}
 </script>
 
 </body>
