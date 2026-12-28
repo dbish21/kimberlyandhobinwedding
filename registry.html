@@ -62,20 +62,27 @@ h1 em { font-style: italic; }
 .divider { width: 60px; height: 1px; background: var(--rose); margin: 1.8rem auto 2.5rem; }
 .prose { font-size: 1rem; line-height: 1.85; color: var(--body); max-width: 560px; margin: 0 auto; }
 
-.registry-placeholder {
-margin-top: 3rem;
-padding: 2.5rem;
-border: 1px dashed var(--border);
+.registry-card {
+margin: 3rem auto 0; max-width: 420px;
+padding: 2.5rem 2rem;
+background: var(--wine-dk); border: 1px solid var(--border);
+border-top: 3px solid var(--rose);
 }
-.registry-coming {
+.registry-card h2 {
 font-family: 'Cormorant Garamond', serif;
-font-size: 1.5rem; font-weight: 300;
-color: var(--rose); margin-bottom: 0.4rem;
+font-size: 1.8rem; font-weight: 400;
+color: var(--rose); margin-bottom: 0.6rem;
 }
-.registry-sub {
-font-size: 0.75rem; letter-spacing: 0.2em;
-text-transform: uppercase; color: var(--subtle);
+.registry-card p { font-size: 0.88rem; line-height: 1.8; color: var(--body); }
+.registry-btn {
+display: inline-block; margin-top: 1.6rem; padding: 1rem 2rem;
+background: var(--rose); color: var(--wine-dk); text-decoration: none;
+font-size: 0.72rem; font-weight: 400;
+letter-spacing: 0.2em; text-transform: uppercase;
+transition: background 0.3s;
 }
+.registry-btn:hover { background: #fff; }
+.registry-btn:focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; }
 
 footer {
 text-align: center; padding: 3rem 2rem;
@@ -106,7 +113,6 @@ to { opacity: 1; transform: translateY(0); }
   }
   nav::-webkit-scrollbar { display: none; }
   main { padding: 7rem 1.5rem 4rem; }
-  .registry-placeholder { padding: 2rem 1.2rem; }
 }
 </style>
 </head>
@@ -126,10 +132,11 @@ to { opacity: 1; transform: translateY(0); }
 <p class="section-label">Your Generosity Means Everything</p>
 <h1>Our <em>Registry</em></h1>
 <div class="divider"></div>
-<p class="prose">Your presence at our wedding is the greatest gift of all. For those who have asked, we are in the process of setting up our registry and will share the link here soon. Thank you so much for your love and generosity.</p>
-<div class="registry-placeholder">
-  <p class="registry-coming">Registry coming soon</p>
-  <p class="registry-sub">Check back closer to the wedding date</p>
+<p class="prose">Your presence at our wedding is the greatest gift of all. For those who have asked, we have put together a registry on Zola. Thank you so much for your love and generosity.</p>
+<div class="registry-card">
+  <h2>Zola</h2>
+  <p>Browse our wish list and send a gift online.</p>
+  <a class="registry-btn" href="ZOLA_PUBLIC_LINK" target="_blank" rel="noopener">View Our Registry</a>
 </div>
 </main>
 
