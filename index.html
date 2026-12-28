@@ -77,6 +77,20 @@ transform: scale(1.0);
 opacity: 1;
 animation: slowDrift 7s ease-out forwards;
 }
+/* Slideshow photos: large for computers, small for phones.
+   Photos 2-5 load after the page does, so the first one appears quickly. */
+.photo-1 { background-image: url('DSC08402-large.webp'); }
+.slideshow.ready .photo-2 { background-image: url('DSC08436-large.webp'); }
+.slideshow.ready .photo-3 { background-image: url('DSC08517-large.webp'); }
+.slideshow.ready .photo-4 { background-image: url('DSC08525-2-large.webp'); }
+.slideshow.ready .photo-5 { background-image: url('DSC08917-large.webp'); }
+@media (max-width: 800px) {
+  .photo-1 { background-image: url('DSC08402-small.webp'); }
+  .slideshow.ready .photo-2 { background-image: url('DSC08436-small.webp'); }
+  .slideshow.ready .photo-3 { background-image: url('DSC08517-small.webp'); }
+  .slideshow.ready .photo-4 { background-image: url('DSC08525-2-small.webp'); }
+  .slideshow.ready .photo-5 { background-image: url('DSC08917-small.webp'); }
+}
 /* gentle zoom + drift while a slide is showing */
 @keyframes slowDrift {
 from { transform: scale(1.0); }
@@ -547,11 +561,11 @@ to { opacity: 1; transform: translateY(0); }
 <div class="hero">
   <!-- Slideshow backgrounds -->
   <div class="slideshow">
-    <div class="slide active" style="background-image: url('DSC08402.jpg'); background-position: center 55%;"></div>
-    <div class="slide" style="background-image: url('DSC08436.jpg'); background-position: center 62%;"></div>
-    <div class="slide" style="background-image: url('DSC08517.jpg'); background-position: center 75%;"></div>
-    <div class="slide" style="background-image: url('DSC08525-2.jpg'); background-position: center 72%;"></div>
-    <div class="slide" style="background-image: url('DSC08917.jpg'); background-position: center 80%;"></div>
+    <div class="slide photo-1 active" style="background-position: center 55%;"></div>
+    <div class="slide photo-2" style="background-position: center 62%;"></div>
+    <div class="slide photo-3" style="background-position: center 75%;"></div>
+    <div class="slide photo-4" style="background-position: center 72%;"></div>
+    <div class="slide photo-5" style="background-position: center 80%;"></div>
   </div>
   <!-- Dot indicators -->
   <div class="slide-dots">
@@ -943,6 +957,9 @@ function goToSlide(n) {
 function nextSlide() {
   goToSlide((currentSlide + 1) % slides.length);
 }
+
+// Fetch the remaining photos once the page has loaded
+window.addEventListener('load', () => document.querySelector('.slideshow').classList.add('ready'));
 
 let slideshowTimer = setInterval(nextSlide, slideDuration);
 
